@@ -1,51 +1,43 @@
-# Introduction to GitHub
+# Business Analyst Playbook
 
-_Get started using GitHub in less than an hour._
+An interactive web playbook for Business Analysts — methodologies, templates, checklists, and best practices for the full BA lifecycle.
 
-## Welcome
+## Quick Start
 
-People use GitHub to build some of the most advanced technologies in the world. Whether you’re visualizing data or building a new game, there’s a whole community and set of tools on GitHub that can help you do it even better. GitHub Skills’ “Introduction to GitHub” exercise guides you through everything you need to start contributing in less than an hour.
+```bash
+cd ba-playbook
+npm install
+npm run dev
+```
 
-- **Who is this for**: New developers, new GitHub users, and students.
-- **What you'll learn**: We'll introduce repositories, branches, commits, and pull requests.
-- **What you'll build**: We'll make a short Markdown file you can use as your [profile README](https://docs.github.com/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile/managing-your-profile-readme).
-- **Prerequisites**: None. This exercise is a great introduction for your first day on GitHub.
-- **How long**: This exercise takes less than one hour to complete.
+Visit [http://localhost:5173](http://localhost:5173) to explore the playbook.
 
-In this exercise, you will:
+## What's Inside
 
-1. Create a branch
-2. Commit a file
-3. Open a pull request
-4. Merge your pull request
+The playbook covers 12 topics across 6 categories:
 
-### How to start this exercise
+- **Foundation** — Role of the Business Analyst
+- **Discovery** — Stakeholder Analysis, Current State Analysis
+- **Elicitation** — Requirements Elicitation Techniques
+- **Documentation** — User Stories, BRD/FRD
+- **Analysis** — Process Modeling, Prioritization, Gap Analysis
+- **Delivery** — Traceability, UAT, Change Management
 
-1. Right-click **Copy Exercise** and open the link in a new tab.
+Each topic includes detailed guidance, interactive checklists, and copy-ready templates.
 
-   <a id="copy-exercise">
-      <img src="https://img.shields.io/badge/📠_Copy_Exercise-AAA" height="25pt"/>
-   </a>
+## Project Structure
 
-2. In the new tab, most of the prompts will automatically fill in for you.
-   - For owner, choose your personal account or an organization to host the repository.
-   - We recommend creating a public repository, as private repositories will [use Actions minutes](https://docs.github.chttps://github.com/djdawson74/skills-introduction-to-github/billing/managing-billing-for-github-actions/about-billing-for-github-actions).
-   - Scroll down and click the **Create repository** button at the bottom of the form.
+```
+ba-playbook/          # React web application
+├── src/
+│   ├── components/   # UI components
+│   ├── data/         # Playbook content
+│   └── types.ts      # TypeScript types
+└── README.md         # App-specific docs
+```
 
-3. After your new repository is created, wait about 20 seconds for the exercise to be prepared and buttons updated. You will continue working from your copy of the exercise.
-   - The **Copy Exercise** button will deactivate, changing to gray.
-   - The **Start Exercise** button will activate, changing to green.
-   - You will likely need to refresh the page.
+See [ba-playbook/README.md](ba-playbook/README.md) for full development instructions.
 
-4. Click **Start Exercise**. Follow the step-by-step instructions and feedback will be provided as you progress.
+## License
 
-   <a id="start-exercise" href="https://github.com/djdawson74/skills-introduction-to-github/issues/1">
-      <img src="https://img.shields.io/badge/🚀_Start_Exercise-008000" height="25pt"/>
-   </a>
-
-> [!IMPORTANT]
-> The **Start Exercise** button will activate after copying the repository. You will probably need to refresh the page.
-
----
-
-&copy; 2025 GitHub &bull; [Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MIT License](https://gh.io/mit)
+MIT

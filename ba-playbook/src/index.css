@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-brand-200);
+}
+
+.prose-content h3 {
+  @apply text-lg font-semibold text-slate-800 mt-6 mb-2;
+}
+
+.prose-content p {
+  @apply text-slate-600 leading-relaxed mb-3;
+}
+
+.prose-content ul {
+  @apply list-disc list-inside space-y-1 text-slate-600 mb-4 ml-1;
+}
+
+.prose-content ol {
+  @apply list-decimal list-inside space-y-1 text-slate-600 mb-4 ml-1;
+}
+
+.prose-content li {
+  @apply leading-relaxed;
+}
+
+.prose-content strong {
+  @apply font-semibold text-slate-800;
+}
+
+.prose-content table {
+  @apply w-full text-sm border-collapse mb-4;
+}
+
+.prose-content th {
+  @apply bg-slate-100 text-left px-3 py-2 font-semibold text-slate-700 border border-slate-200;
+}
+
+.prose-content td {
+  @apply px-3 py-2 border border-slate-200 text-slate-600;
+}
