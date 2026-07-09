@@ -33,6 +33,10 @@ def bridge(tmp_path):
             poll_interval_seconds=0.1,
             result_timeout_seconds=5,
         ),
+        daily_session={
+            "enabled": True,
+            "state_dir": str(tmp_path / "state"),
+        },
     )
     agent = AgentBridge(port=18070, config_path=str(CONFIG))
     agent._sites = {"site-boston": site}
@@ -86,6 +90,8 @@ def test_invoke_success(bridge, tmp_path):
         body = json.loads(response.read().decode("utf-8"))
     assert body["status"] == "success"
     assert body["results"]["FEV1"] == 2.85
+    assert "dailySequence" in body
+    assert body["dailySummary"]["collectionCount"] >= 1
 
 
 def test_invoke_timeout(bridge):

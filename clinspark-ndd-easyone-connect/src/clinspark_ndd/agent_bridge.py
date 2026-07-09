@@ -12,6 +12,7 @@ from typing import Any
 
 from clinspark_ndd.config import SiteConfig, get_active_site, load_sites
 from clinspark_ndd.hl7.order_builder import PatientOrder
+from clinspark_ndd.multisite import get_daily_registry
 from clinspark_ndd.ndd.device import EasyOneConnectDevice, EasyOneConnectError
 
 logger = logging.getLogger(__name__)
@@ -58,7 +59,8 @@ class AgentBridge:
     def handle_invoke(self, payload: dict[str, Any]) -> dict[str, Any]:
         request = _parse_collection_request(payload)
         site = self.resolve_site(request.clinspark_site_id)
-        device = EasyOneConnectDevice(site)
+        session = get_daily_registry(site)
+        device = EasyOneConnectDevice(site, session_registry=session)
 
         order = PatientOrder(
             patient_id=request.patient_id,
@@ -67,7 +69,7 @@ class AgentBridge:
             date_of_birth=_parse_dob(request.date_of_birth),
             sex=request.sex,
             visit_number=request.visit_number,
-            order_id=request.request_id,
+            order_id=request.request_id or None,
             height_cm=request.height_cm,
             weight_kg=request.weight_kg,
             ethnicity=request.ethnicity,
@@ -76,10 +78,10 @@ class AgentBridge:
         )
 
         try:
-            result = device.collect(order)
-            return {
+            result, daily_sequence = device.collect(order)
+            response: dict[str, Any] = {
                 "status": "success",
-                "requestId": request.request_id,
+                "requestId": result.order_id,
                 "siteKey": site.key,
                 "clinsparkSiteId": site.clinspark_site_id,
                 "device": {
@@ -88,6 +90,14 @@ class AgentBridge:
                 },
                 "results": result.as_clinspark_payload(),
             }
+            if daily_sequence is not None:
+                response["dailySequence"] = daily_sequence
+            if session:
+                response["dailySummary"] = {
+                    "subjectCount": session.get_today_summary()["subjectCount"],
+                    "collectionCount": session.get_today_summary()["collectionCount"],
+                }
+            return response
         except EasyOneConnectError as exc:
             logger.error("NDD collection failed: %s", exc)
             return {
@@ -127,6 +137,22 @@ class AgentBridge:
                         for site in bridge._sites.values()
                     }
                     self._respond_json(200, payload)
+                    return
+                if self.path.startswith("/device/ndd-easyone/sites/") and self.path.endswith(
+                    "/sessions/today"
+                ):
+                    site_key = self.path.split("/")[4]
+                    if site_key not in bridge._sites:
+                        self._respond(404, "Site not found")
+                        return
+                    site = bridge._sites[site_key]
+                    session = get_daily_registry(site)
+                    if session is None:
+                        self._respond_json(200, {"enabled": False})
+                        return
+                    summary = session.get_today_summary()
+                    summary["enabled"] = True
+                    self._respond_json(200, summary)
                     return
                 self._respond(404, "Not Found")
 

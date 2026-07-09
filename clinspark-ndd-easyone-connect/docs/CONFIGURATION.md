@@ -43,6 +43,52 @@ The bridge resolves configuration in this order:
 3. Single enabled site (auto-select)
 4. Error if multiple sites and no disambiguation
 
+## Multiple Subjects Per Day
+
+Each site supports unlimited sequential subject collections per calendar day (configurable limits optional).
+
+### Order ID format
+
+When `daily_session.enabled` is true and no `requestId` is supplied:
+
+```
+{clinspark_site_id}-{YYYYMMDD}-{sequence:04d}-{patient_id}
+```
+
+Example: `1001-20250709-0003-SUBJ-042`
+
+### Same subject, multiple tests
+
+A subject may be tested more than once per day (e.g., pre/post bronchodilator). Each invoke increments the daily sequence and receives a distinct order ID.
+
+### Session state file
+
+Persisted at `{state_dir}/site-{site_id}-{YYYYMMDD}.json`:
+
+```json
+{
+  "site_id": 1001,
+  "collection_date": "2025-07-09",
+  "next_sequence": 4,
+  "collections": [
+    {
+      "order_id": "1001-20250709-0001-SUBJ-001",
+      "patient_id": "SUBJ-001",
+      "daily_sequence": 1,
+      "status": "completed"
+    }
+  ]
+}
+```
+
+### API response fields
+
+Successful invoke responses include:
+
+- `dailySequence` — today's sequence number for this collection
+- `dailySummary.subjectCount` — unique subjects tested today
+- `dailySummary.collectionCount` — total collections today
+
 ## Finding ClinSpark Site IDs
 
 Open **Administration → Sites** in ClinSpark. The site ID appears at the end of the URL when viewing site details (same pattern as [seca integration](https://foundryhealth.atlassian.net/wiki/spaces/DOCS/pages/4646437132/seca+analytics+125+Device+Interface+Documentation)).

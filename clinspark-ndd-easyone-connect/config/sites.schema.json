@@ -16,7 +16,8 @@
         "device": { "$ref": "#/definitions/deviceConfig" },
         "hl7": { "$ref": "#/definitions/hl7Partial" },
         "easyone_connect": { "type": "object" },
-        "sparkplug": { "type": "object" }
+        "sparkplug": { "type": "object" },
+        "daily_session": { "$ref": "#/definitions/dailySessionConfig" }
       }
     },
     "sites": {
@@ -61,7 +62,17 @@
         "encoding_characters": { "type": "string" },
         "attach_pdf_report": { "type": "boolean" },
         "result_timeout_seconds": { "type": "integer", "minimum": 30 },
-        "poll_interval_seconds": { "type": "number", "minimum": 0.5 }
+        "poll_interval_seconds": { "type": "number", "minimum": 0.5 },
+        "archive_by_date": { "type": "boolean" }
+      }
+    },
+    "dailySessionConfig": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "max_subjects_per_day": { "type": "integer", "minimum": 1 },
+        "max_collections_per_day": { "type": "integer", "minimum": 1 },
+        "state_dir": { "type": "string" }
       }
     },
     "hl7Config": {
@@ -102,7 +113,8 @@
             "tenant_name": { "type": "string" },
             "interface_enabled": { "type": "boolean" }
           }
-        }
+        },
+        "daily_session": { "$ref": "#/definitions/dailySessionConfig" }
       }
     }
   }

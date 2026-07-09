@@ -85,7 +85,7 @@ def test_device_submit_and_collect(tmp_path):
         sex="F",
         order_id="REQ-999",
     )
-    order_id = device.submit_order(order)
+    order_id, _ = device.submit_order(order)
     assert order_id == "REQ-999"
     assert list(in_dir.glob("*.hl7"))
 
@@ -97,6 +97,6 @@ def test_device_submit_and_collect(tmp_path):
         encoding="utf-8",
     )
 
-    result = device.wait_for_result(order_id)
+    result = device.wait_for_result(order_id, order.patient_id)
     assert result.observations[0].name == "FEV1"
-    assert list(archive_dir.glob("*.hl7"))
+    assert list(archive_dir.glob("*/*.hl7")) or list(archive_dir.glob("*.hl7"))

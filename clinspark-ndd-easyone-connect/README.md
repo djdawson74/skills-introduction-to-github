@@ -36,6 +36,35 @@ Multi-site device integration between **NDD EasyOne Connect** (Easy on-PC, EasyO
 
 Each ClinSpark site maps to its own HL7 folder paths and device settings in `config/sites.yaml`.
 
+### Multiple subjects per site per day
+
+Clinical sites routinely test many subjects in a single day. The integration tracks each collection with a **daily session registry** that:
+
+- Assigns a unique order ID per collection: `{site_id}-{YYYYMMDD}-{sequence}-{patient_id}`
+- Increments sequence across all subjects (including repeat tests for the same subject)
+- Matches results by **both** order ID and patient ID to avoid cross-subject mix-ups
+- Archives HL7 files under `archive/YYYYMMDD/` for daily audit trails
+- Persists session state to disk so sequence numbers survive Agent restarts
+
+Configure in `sites.yaml`:
+
+```yaml
+defaults:
+  daily_session:
+    enabled: true
+    max_subjects_per_day: 100
+    max_collections_per_day: 200
+    state_dir: "\\\\fileserver\\hl7\\state\\site-{site_id}"
+  hl7:
+    archive_by_date: true
+```
+
+Check today's session status:
+
+```bash
+curl http://localhost:8070/device/ndd-easyone/sites/site-boston/sessions/today
+```
+
 | Setting | Description |
 |---------|-------------|
 | `clinspark_site_id` | Site ID from ClinSpark Administration → Sites (URL suffix) |

@@ -18,6 +18,12 @@ defaults:
     attach_pdf_report: true
     result_timeout_seconds: 600
     poll_interval_seconds: 2.0
+    archive_by_date: true
+  daily_session:
+    enabled: true
+    max_subjects_per_day: 100
+    max_collections_per_day: 200
+    state_dir: "\\\\fileserver\\hl7\\state\\site-{site_id}"
   easyone_connect:
     install_path: "C:\\Program Files\\ndd\\EasyOne Connect"
     database_mode: SQLite

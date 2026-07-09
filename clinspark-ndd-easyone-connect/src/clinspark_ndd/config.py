@@ -27,6 +27,7 @@ class Hl7Config:
     attach_pdf_report: bool = True
     result_timeout_seconds: int = 600
     poll_interval_seconds: float = 2.0
+    archive_by_date: bool = True
 
 
 @dataclass(frozen=True)
@@ -47,6 +48,7 @@ class SiteConfig:
     device: DeviceConfig = field(default_factory=DeviceConfig)
     easyone_connect: dict[str, Any] = field(default_factory=dict)
     sparkplug: dict[str, Any] = field(default_factory=dict)
+    daily_session: dict[str, Any] = field(default_factory=dict)
 
 
 def _deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
@@ -72,6 +74,7 @@ def _build_hl7_config(data: dict[str, Any]) -> Hl7Config:
         attach_pdf_report=data.get("attach_pdf_report", True),
         result_timeout_seconds=data.get("result_timeout_seconds", 600),
         poll_interval_seconds=data.get("poll_interval_seconds", 2.0),
+        archive_by_date=data.get("archive_by_date", True),
     )
 
 
@@ -99,6 +102,7 @@ def _build_site(key: str, raw: dict[str, Any], defaults: dict[str, Any]) -> Site
         device=device,
         easyone_connect=merged.get("easyone_connect", {}),
         sparkplug=merged.get("sparkplug", {}),
+        daily_session=merged.get("daily_session", {}),
     )
 
 
