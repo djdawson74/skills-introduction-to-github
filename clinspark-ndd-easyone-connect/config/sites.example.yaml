@@ -1,0 +1,68 @@
+# NDD EasyOne Connect multi-site configuration for ClinSpark Agent
+# Copy to sites.yaml and customize per deployment.
+#
+# Shared config: set CLINSPARK_CONFIG to the directory containing this file
+# so all workstations at a site reference the same settings.
+
+version: "1.0.0"
+
+defaults:
+  device:
+    manufacturer: ndd Medical
+    model: Easy on-PC
+    communication: Passive
+  hl7:
+    sending_application: CLINSPARK
+    receiving_application: EASYONE
+    encoding_characters: "^~\\&"
+    attach_pdf_report: true
+    result_timeout_seconds: 600
+    poll_interval_seconds: 2.0
+  easyone_connect:
+    install_path: "C:\\Program Files\\ndd\\EasyOne Connect"
+    database_mode: SQLite
+
+sites:
+  site-boston:
+    clinspark_site_id: 1001
+    site_name: "Boston Clinical Research Center"
+    org_url: "https://boston.example.clinspark.com"
+    enabled: true
+    hl7:
+      in_folder: "\\\\fileserver\\hl7\\boston\\in"
+      out_folder: "\\\\fileserver\\hl7\\boston\\out"
+      archive_folder: "\\\\fileserver\\hl7\\boston\\archive"
+      sending_facility: BOSTON_CRC
+      receiving_facility: NDD_BOSTON
+    sparkplug:
+      tenant_name: boston-crc-ndd
+      interface_enabled: true
+
+  site-chicago:
+    clinspark_site_id: 1002
+    site_name: "Chicago Phase III Site"
+    org_url: "https://chicago.example.clinspark.com"
+    enabled: true
+    device:
+      model: EasyOne Air
+    hl7:
+      in_folder: "D:\\HL7\\chicago\\in"
+      out_folder: "D:\\HL7\\chicago\\out"
+      archive_folder: "D:\\HL7\\chicago\\archive"
+      sending_facility: CHICAGO_P3
+      receiving_facility: NDD_CHICAGO
+
+  site-london:
+    clinspark_site_id: 1003
+    site_name: "London Multi-Center Hub"
+    org_url: "https://london.example.clinspark.com"
+    enabled: true
+    device:
+      model: EasyOne Pro
+    hl7:
+      in_folder: "\\\\uk-share\\spirometry\\london\\in"
+      out_folder: "\\\\uk-share\\spirometry\\london\\out"
+      sending_facility: LONDON_HUB
+      receiving_facility: NDD_LONDON
+    easyone_connect:
+      database_mode: "SQL Server"

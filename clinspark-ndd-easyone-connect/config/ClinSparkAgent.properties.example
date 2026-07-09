@@ -1,0 +1,23 @@
+# ClinSpark Agent properties — NDD EasyOne Connect extension
+# Place alongside ClinSparkAgent.properties or reference via CLINSPARK_CONFIG.
+#
+# Resolution order (per ClinSpark Agent docs):
+#   1. %CLINSPARK_CONFIG%
+#   2. %APPDATA%
+#   3. Agent install directory
+
+### NDD EASYONE CONNECT DEVICE SETTINGS ###
+# Enable the NDD EasyOne Connect device interface
+NDD_EASYONE_ENABLED=true
+
+# Path to multi-site YAML configuration (sites.yaml)
+NDD_SITES_CONFIG_FILE=sites.yaml
+
+# Active site key — override per workstation, or leave blank to resolve from ClinSpark site ID
+# NDD_ACTIVE_SITE=site-boston
+
+# Minimum ClinSpark Agent version required for this interface
+NDD_REQUIRED_AGENT_VERSION=25.2
+
+# WebSocket bridge port (ClinSpark Agent default)
+CLINSPARK_AGENT_PORT=8070
