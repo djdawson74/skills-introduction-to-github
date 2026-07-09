@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://clinspark.example/schemas/ndd-easyone-sites.json",
+  "title": "NDD EasyOne Connect Multi-Site Configuration",
+  "description": "Per-site configuration for NDD EasyOne Connect integration with ClinSpark Agent",
+  "type": "object",
+  "required": ["version", "defaults", "sites"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "defaults": {
+      "type": "object",
+      "properties": {
+        "device": { "$ref": "#/definitions/deviceConfig" },
+        "hl7": { "$ref": "#/definitions/hl7Partial" },
+        "easyone_connect": { "type": "object" },
+        "sparkplug": { "type": "object" },
+        "daily_session": { "$ref": "#/definitions/dailySessionConfig" }
+      }
+    },
+    "sites": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "allOf": [
+          { "$ref": "#/definitions/siteConfig" },
+          {
+            "type": "object",
+            "required": ["clinspark_site_id", "org_url", "hl7"]
+          }
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "deviceConfig": {
+      "type": "object",
+      "properties": {
+        "manufacturer": { "type": "string" },
+        "model": {
+          "type": "string",
+          "enum": ["Easy on-PC", "EasyOne Air", "EasyOne Pro", "EasyOne Pro LAB"]
+        },
+        "communication": {
+          "type": "string",
+          "enum": ["Direct", "Passive"]
+        }
+      }
+    },
+    "hl7Partial": {
+      "type": "object",
+      "properties": {
+        "in_folder": { "type": "string" },
+        "out_folder": { "type": "string" },
+        "archive_folder": { "type": "string" },
+        "sending_application": { "type": "string" },
+        "sending_facility": { "type": "string" },
+        "receiving_application": { "type": "string" },
+        "receiving_facility": { "type": "string" },
+        "encoding_characters": { "type": "string" },
+        "attach_pdf_report": { "type": "boolean" },
+        "result_timeout_seconds": { "type": "integer", "minimum": 30 },
+        "poll_interval_seconds": { "type": "number", "minimum": 0.5 },
+        "archive_by_date": { "type": "boolean" }
+      }
+    },
+    "dailySessionConfig": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "max_subjects_per_day": { "type": "integer", "minimum": 1 },
+        "max_collections_per_day": { "type": "integer", "minimum": 1 },
+        "state_dir": { "type": "string" }
+      }
+    },
+    "hl7Config": {
+      "allOf": [
+        { "$ref": "#/definitions/hl7Partial" },
+        { "required": ["in_folder", "out_folder"] }
+      ]
+    },
+    "siteConfig": {
+      "type": "object",
+      "properties": {
+        "clinspark_site_id": {
+          "type": "integer",
+          "description": "ClinSpark site ID from Administration > Sites"
+        },
+        "site_name": { "type": "string" },
+        "org_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "ClinSpark org URL for this site"
+        },
+        "enabled": { "type": "boolean", "default": true },
+        "device": { "$ref": "#/definitions/deviceConfig" },
+        "hl7": { "$ref": "#/definitions/hl7Config" },
+        "easyone_connect": {
+          "type": "object",
+          "properties": {
+            "install_path": { "type": "string" },
+            "database_mode": {
+              "type": "string",
+              "enum": ["SQLite", "SQL Server"]
+            }
+          }
+        },
+        "sparkplug": {
+          "type": "object",
+          "properties": {
+            "tenant_name": { "type": "string" },
+            "interface_enabled": { "type": "boolean" }
+          }
+        },
+        "daily_session": { "$ref": "#/definitions/dailySessionConfig" }
+      }
+    }
+  }
+}
